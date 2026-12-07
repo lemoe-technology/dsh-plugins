@@ -5,14 +5,14 @@ import { request } from '../request.ts';
 
 const BASE_URL = 'https://api.moonshot.cn';
 
-export interface MoonshotBalanceBody extends BaseResponseBody {
+export interface MoonshotaiCnBalanceBody extends BaseResponseBody {
   readonly data?: {
     readonly available_balance: number;
   };
 }
 
 export async function moonshotaiCnBalance(key: string): Promise<QuotaBalanceResult> {
-  const body = await request<MoonshotBalanceBody>(`${BASE_URL}/v1/users/me/balance`, key);
+  const body = await request<MoonshotaiCnBalanceBody>(`${BASE_URL}/v1/users/me/balance`, key);
   if (body === undefined || body.error != null) {
     return {
       id: 'moonshotai-cn',

@@ -13,7 +13,7 @@ interface LimitRow {
   readonly nextResetTime?: number;
 }
 
-export interface ZaiCodingCnPlanBody extends BaseResponseBody {
+export interface ZaiCodingCnUsageBody extends BaseResponseBody {
   readonly code?: number;
   readonly msg?: string;
   readonly success?: boolean;
@@ -33,8 +33,8 @@ const usageIdOf = (row: LimitRow): QuotaUsage['id'] | undefined => {
   return undefined;
 };
 
-export async function zaiCodingCnPlan(key: string): Promise<QuotaPlanResult> {
-  const body = await request<ZaiCodingCnPlanBody>(`${BASE_URL}/api/monitor/usage/quota/limit`, key);
+export async function zaiCodingCnUsage(key: string): Promise<QuotaPlanResult> {
+  const body = await request<ZaiCodingCnUsageBody>(`${BASE_URL}/api/monitor/usage/quota/limit`, key);
   if (body === undefined || body.success === false) {
     return {
       id: 'zai-coding-cn',

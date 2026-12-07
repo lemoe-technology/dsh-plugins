@@ -7,7 +7,13 @@ import Schema from '@deepseek-ai/schemastery';
 
 import type { QuotaBalanceResult, QuotaPlanResult, QuotaResponse } from './types.ts';
 
-import { deepseekBalance, minimaxCnPlan, moonshotaiCnBalance, zaiCodingCnPlan } from './providers/index.ts';
+import {
+  deepseekBalance,
+  minimaxCnBalance,
+  minimaxTokenPlanCnUsage,
+  moonshotaiCnBalance,
+  zaiCodingCnUsage,
+} from './providers/index.ts';
 import { USAGE_ROUTE } from './routes.ts';
 
 export interface ProviderConfig {
@@ -17,6 +23,7 @@ export interface ProviderConfig {
 export interface Config {
   readonly deepseek: ProviderConfig;
   readonly 'minimax-cn': ProviderConfig;
+  readonly 'minimax-token-plan-cn': ProviderConfig;
   readonly 'moonshotai-cn': ProviderConfig;
   readonly 'zai-coding-cn': ProviderConfig;
 }
@@ -29,6 +36,7 @@ const provider = (credential: string) => Schema.object({
 export const Config: Schema<Config> = Schema.object({
   deepseek: provider('DEEPSEEK_API_KEY'),
   'minimax-cn': provider('MINIMAX_CN_API_KEY'),
+  'minimax-token-plan-cn': provider('MINIMAX_TOKEN_PLAN_CN_API_KEY'),
   'moonshotai-cn': provider('MOONSHOTAI_CN_API_KEY'),
   'zai-coding-cn': provider('ZAI_CODING_CN_API_KEY'),
 });
@@ -44,10 +52,11 @@ export function apply(ctx: Context, config: Config): void {
   const balanceEntries: readonly ProviderEntry<QuotaBalanceResult>[] = [
     { id: 'moonshotai-cn', run: moonshotaiCnBalance },
     { id: 'deepseek', run: deepseekBalance },
+    { id: 'minimax-cn', run: minimaxCnBalance },
   ];
   const planEntries: readonly ProviderEntry<QuotaPlanResult>[] = [
-    { id: 'minimax-cn', run: minimaxCnPlan },
-    { id: 'zai-coding-cn', run: zaiCodingCnPlan },
+    { id: 'minimax-token-plan-cn', run: minimaxTokenPlanCnUsage },
+    { id: 'zai-coding-cn', run: zaiCodingCnUsage },
   ];
 
   const resolveKey = async (id: keyof Config): Promise<string | undefined> => {

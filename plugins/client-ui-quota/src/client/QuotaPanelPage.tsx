@@ -31,6 +31,7 @@ export interface QuotaPanelPageFactory {
 const PROVIDER_TITLE_KEYS: Readonly<Record<string, QuotaKey>> = {
   deepseek: 'provider.deepseek',
   'minimax-cn': 'provider.minimax-cn',
+  'minimax-token-plan-cn': 'provider.minimax-token-plan-cn',
   'moonshotai-cn': 'provider.moonshotai-cn',
   'zai-coding-cn': 'provider.zai-coding-cn',
 };
