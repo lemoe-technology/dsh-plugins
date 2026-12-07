@@ -1,6 +1,6 @@
 {
   "name": "@lemoe-internal/dsh-client-ui-quota",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Provider quota and balance panel",
   "homepage": "https://github.com/lemoe-technology/dsh-plugins",
   "repository": {
